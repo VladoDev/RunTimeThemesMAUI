@@ -16,3 +16,7 @@ App MAUI de ejemplo que demuestra cómo cambiar el tema claro/oscuro en tiempo d
 - Pantalla principal con un switch para alternar entre tema claro y oscuro.
 - Colores definidos como recursos dinámicos; al cambiar `IsDarkMode` se actualiza `UserAppTheme` y la UI se refresca sin reiniciar la app.
 - Lista de elementos de muestra para visualizar el cambio de estilos.
+
+
+![Simulator Screen Recording - iPhone 17 Pro Max - 2025-12-04 at 18 07 54](https://github.com/user-attachments/assets/48025d97-2b01-4f49-a0cf-5fbf33b64024)
+
