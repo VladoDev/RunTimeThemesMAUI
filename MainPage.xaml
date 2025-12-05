@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RunTimeThemes.MainPage"
+             xmlns:vm="clr-namespace:RunTimeThemes.ViewModels"
+             xmlns:models="clr-namespace:RunTimeThemes.Models"
+             x:DataType="vm:MainPageViewModel"
+             BackgroundColor="{DynamicResource AppBackgroundColor}">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12" BackgroundColor="{DynamicResource AppBackgroundColor}">
+
+        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+            <Label
+                Text="Dark mode"
+                TextColor="{DynamicResource PrimaryTextColor}"
+                FontSize="16"
+                FontAutoScalingEnabled="True"
+                VerticalOptions="Center" />
+
+            <Switch
+                Grid.Column="1"
+                IsToggled="{Binding IsDarkMode}"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding ListItems}"
+            ItemSizingStrategy="MeasureFirstItem">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ListItem">
+                    <Grid
+                        Padding="12"
+                        Margin="0,0,0,10"
+                        ColumnDefinitions="40,*"
+                        BackgroundColor="{DynamicResource ItemBackgroundColor}">
+
+                        <Image
+                            Source="{Binding Icon}"
+                            HeightRequest="24"
+                            WidthRequest="24"
+                            VerticalOptions="Center" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding Title}"
+                            TextColor="{DynamicResource PrimaryTextColor}"
+                            FontSize="16"
+                            FontAutoScalingEnabled="True"
+                            LineBreakMode="TailTruncation"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
